@@ -11,7 +11,7 @@ import {
     ChevronDown, ChevronUp, Check, BadgeCheck, Power, Palette, Calendar, Ghost, Sun, Moon, RefreshCw, Info, Globe, FlaskConical, Terminal, Download, Settings, Activity, ExternalLink, Trash2,
     Sparkles, Pencil, Briefcase, Building2, Search, MapPin, CheckCircle, HelpCircle, Zap, SlidersHorizontal, PointerOff,
     Star, AlertCircle, Gift, Smartphone, Cpu, Shield, Code2, Boxes, Languages, Volume2, KeyRound, Loader2, CornerDownRight, PanelBottomClose, PanelBottomDashed, Maximize2, TriangleAlert, MicOff,
-    Plug, AppWindow, HardDriveDownload, Share2
+    Plug, AppWindow, HardDriveDownload, Share2, FileText
 } from 'lucide-react';
 import { AutoAnswerIcon } from './AutoAnswerIcon';
 import { HiCreditCard } from 'react-icons/hi2';
@@ -29,6 +29,7 @@ import { RetrievalSettings } from './settings/RetrievalSettings';
 import { IntelligenceSettings } from './settings/IntelligenceSettings';
 import { OverlaySettings } from './settings/OverlaySettings';
 import { OverlayMockup } from './settings/OverlayMockup';
+import { ContextSettings } from './settings/ContextSettings';
 import { LocalWhisperModelPanel, type ChannelConfig as LocalWhisperChannelConfig } from './LocalWhisperModelPanel';
 import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import { useShortcuts } from '../hooks/useShortcuts';
@@ -461,6 +462,7 @@ const SETTINGS_NAV_ORDER = [
     'general',
     'plans',
     'ai-providers',
+    'context',
     'retrieval',
     'audio',
     'overlay',
@@ -2555,6 +2557,14 @@ const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                                         {activeTab === 'ai-providers' && navActivePill}
                                         <FlaskConical size={16} /> {t('AI Providers')}
                                     </button>
+                                    <button
+                                        data-guide="nav-context"
+                                        onClick={() => setActiveTab('context')}
+                                        className={navItemClass(activeTab === 'context')}
+                                    >
+                                        {activeTab === 'context' && navActivePill}
+                                        <FileText size={16} /> {t('Context')}
+                                    </button>
                                     {/* One entry for both halves of document search. The
                                         legacy 'embedding' and 'reranker' ids still render
                                         here (see isRetrievalTab) so existing deep links
@@ -3561,6 +3571,9 @@ const SettingsOverlay: React.FC<SettingsOverlayProps> = ({
                                     }}
                                     aiLangDropdownRef={aiLangDropdownRef}
                                 />
+                            )}
+                            {activeTab === 'context' && (
+                                <ContextSettings />
                             )}
                             {(activeTab === 'plans' || activeTab === 'natively-api' || activeTab === 'natively-pro') && (
                                 <PlansSettings initialIsPremium={initialIsPremium} initialHasNativelyKey={hasNativelyKey} />

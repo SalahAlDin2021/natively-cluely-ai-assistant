@@ -43,6 +43,7 @@ const GUARDED_FILES = [
   'src/components/settings/CalendarSettings.tsx',
   'src/components/settings/ConnectionsSettings.tsx',
   'src/components/settings/ConnectorMark.tsx',
+  'src/components/settings/ContextSettings.tsx',
   'src/components/settings/connectors/AutoSendSection.tsx',
   'src/components/settings/connectors/GmailPanel.tsx',
   'src/components/settings/connectors/McpCard.tsx',

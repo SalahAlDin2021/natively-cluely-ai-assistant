@@ -1,6 +1,7 @@
 import { app } from 'electron';
 import fs from 'fs';
 import path from 'path';
+import type { PersistentContextSettings } from './PersistentContextService';
 
 export interface AppSettings {
     /** The Pro mode a Pro pack's provider rule switched off (2026-11-16): put
@@ -135,6 +136,9 @@ export interface AppSettings {
     // Keep the persisted default OFF during rollout; the operator kill switch
     // (NATIVELY_DIRECT_ASSIST_KILL_SWITCH) always wins over this preference.
     directAssistEnabled?: boolean;
+    /** Free, global user context. File contents are never copied here: only
+     * live-linked paths plus the explicitly pasted text are persisted. */
+    persistentContext?: PersistentContextSettings;
     /**
      * Whether a failed Direct Assist provider may fall back to another
      * configured provider. Unlike directAssistEnabled the persisted default is
@@ -335,6 +339,7 @@ export interface AppSettings {
         profile_history?: boolean;
         embeddings?: boolean;
         post_call_summary?: boolean;
+        persistent_context?: boolean;
         // Verified code execution: when false, the model's code is NOT sent to
         // the cloud (Piston) runner for languages we can't run locally. Default
         // allowed; only the cloud path consults this (local py/js never sends).

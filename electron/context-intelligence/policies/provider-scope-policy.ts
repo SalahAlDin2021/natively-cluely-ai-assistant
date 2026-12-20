@@ -3,7 +3,7 @@
 // Outbound provider-data-scope enforcement for Context Intelligence V3.
 //
 // WHY THIS EXISTS
-// Settings > AI Providers > Privacy offers six "Cloud provider data scopes"
+// Settings > AI Providers > Privacy offers seven "Cloud provider data scopes"
 // toggles. Before this module the enforcement lived entirely in LLMHelper and
 // keyed off LEGACY prompt tags (`<reference_file>`, `<candidate_…>`,
 // `<meeting_history>`). V3 packs every source as
@@ -53,6 +53,9 @@ import type { ProviderDataScope, ProviderDataScopePolicy } from '../../llm/Provi
  *   • post_call_summary — produced by MeetingPersistence, never V3 evidence.
  *   • embeddings        — a retrieval-time concern (EmbeddingProviderResolver),
  *                         not a payload class.
+ *   • persistent_context — injected at the LLMHelper boundary after V3
+ *                         composition; enforced by LLMHelper.inferContextScopes /
+ *                         inferEmbeddedMessageScopes and stripped there.
  */
 export const SOURCE_TYPE_DATA_SCOPE: Readonly<Record<SourceType, ProviderDataScope>> = Object.freeze({
   RESUME: 'profile_history',
@@ -253,6 +256,7 @@ export function scopeLabels(scopes: readonly string[]): string {
     profile_history: 'Profile & history',
     embeddings: 'Embeddings',
     post_call_summary: 'Post-call summaries',
+    persistent_context: 'Persistent context',
     code_execution: 'Cloud code execution',
   };
   return scopes.map((s) => LABEL[s] ?? s).join(', ');
